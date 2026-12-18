@@ -15,8 +15,15 @@ export default defineConfig({
     __COPILOT_BUILD__: JSON.stringify(Boolean(isCopilotBuild)),
   },
   resolve: {
+    dedupe: ['react', 'react-dom'],
     alias: {
       buffer: 'buffer',
+    },
+  },
+  build: {
+    commonjsOptions: {
+      include: [/node_modules/],
+      transformMixedEsModules: true,
     },
   },
   server: {
